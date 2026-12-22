@@ -23,20 +23,23 @@
   --color-warn: #d97706;
 }
 
-html,
-body {
-  margin: 0;
-  background: var(--color-paper);
-  color: var(--color-body);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-}
+/* In the base layer so Tailwind colour classes (nav items, buttons) win. */
+@layer base {
+  html,
+  body {
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
 
-a {
-  color: var(--color-link);
-}
-a:hover {
-  color: var(--color-link-hover);
+  a {
+    color: var(--color-link);
+  }
+  a:hover {
+    color: var(--color-link-hover);
+  }
 }
 
 a:focus-visible,
