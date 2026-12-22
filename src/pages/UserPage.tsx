@@ -40,7 +40,7 @@ function Detail({ user, reload }: { user: UserDetail; reload: () => void }) {
   const [error, setError] = useState<string | null>(null)
   const name = displayName(user.name, user.email)
   const pending = user.status === 'pending'
-  const suspended = user.status === 'suspended'
+  const suspended = user.suspended
 
   /** Runs an action with a spinner in its button, then a toast. */
   const run = async (which: Busy, action: () => Promise<unknown>, done: string, undo?: () => Promise<unknown>) => {
@@ -84,6 +84,19 @@ function Detail({ user, reload }: { user: UserDetail; reload: () => void }) {
               <Button tone="primary" busy={busy === 'restore'} onClick={() => run('restore', () => api.restoreAccount(user.id), `${name}'s account restored.`)}>
                 Restore account
               </Button>
+              {suspended && (
+                <Button
+                  busy={busy === 'unsuspend'}
+                  disabled={!!busy}
+                  onClick={() =>
+                    run('unsuspend', () => api.unsuspend(user.id), `${name} unsuspended.`, () =>
+                      api.resuspend(user.id, until && new Date(until) > new Date() ? until : null, suspension?.reason ?? ''),
+                    )
+                  }
+                >
+                  Unsuspend
+                </Button>
+              )}
               <Button disabled>Sign out everywhere</Button>
             </>
           ) : (
@@ -114,7 +127,7 @@ function Detail({ user, reload }: { user: UserDetail; reload: () => void }) {
                   disabled={!!busy}
                   onClick={() =>
                     run('unsuspend', () => api.unsuspend(user.id), `${name} unsuspended.`, () =>
-                      api.suspend(user.id, until ? daysLeft(until) : null, suspension?.reason ?? ''),
+                      api.resuspend(user.id, until && new Date(until) > new Date() ? until : null, suspension?.reason ?? ''),
                     )
                   }
                 >
@@ -224,8 +237,6 @@ function Detail({ user, reload }: { user: UserDetail; reload: () => void }) {
   )
 }
 
-const daysLeft = (until: string): 7 | 30 => ((new Date(until).getTime() - Date.now()) / 86400000 > 7 ? 30 : 7)
-
 function verified(u: UserDetail): string {
   if (!u.email_confirmed_at) return 'No'
   const onlyOther = !u.providers.includes('email') && u.providers.length > 0
@@ -277,6 +288,7 @@ function AppCard({
         </div>
       )}
       {a.metrics?.line && <span className="text-[13px] text-body">{a.metrics.line}</span>}
+      {a.metrics?.error && <span className="text-[13px] text-quiet">Couldn't count this app's items.</span>}
       {a.deleted_at && (
         <span className="text-[13px] text-error">Deleted. It can be restored until {longDate(addDays(new Date(a.deleted_at), GRACE_DAYS))}.</span>
       )}

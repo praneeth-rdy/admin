@@ -11,7 +11,7 @@ The admin panel at admin.praneeth-rdy.com for the praneeth-rdy apps (vibeboard, 
 - Only the publishable key goes in this front end. The service key lives only in the Edge Function.
 - Metadata only: never fetch or show board, task or card content, not even in API responses. Counts, dates and sizes only.
 - Free Supabase tier (500 MB): no event, trace or audit tables. Figures are counted from existing tables when a page loads.
-- Never hard-code the apps list: apps come from the data. An app's icon is `https://auth.praneeth-rdy.com/apps/<app>-icon.svg`; its numbers come from the optional `public.admin_metrics_<app>(uuid)` SQL function.
+- Never hard-code the apps list: apps come from the data. An app's icon is `https://auth.praneeth-rdy.com/apps/<app>-icon.svg`; its numbers come from the optional `private.admin_metrics_<app>(uuid)` SQL function.
 - Red is only for destructive actions; destructive actions need the user's email typed to confirm.
 - Run `npm run typecheck && npm test && npm run build` before pushing. Push to `main`.
 

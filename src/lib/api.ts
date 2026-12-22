@@ -69,7 +69,7 @@ export interface UserApp {
   last_synced_at: string | null
   deleted_at: string | null
   bytes: number
-  metrics: { numbers?: Metric[]; line?: string } | null
+  metrics: { numbers?: Metric[]; line?: string; error?: boolean } | null
 }
 
 export interface UserDetail {
@@ -81,6 +81,8 @@ export interface UserDetail {
   last_sign_in_at: string | null
   email_confirmed_at: string | null
   status: Status
+  /** suspended, even while deletion is pending */
+  suspended: boolean
   is_admin: boolean
   providers: string[]
   sessions: number
@@ -126,6 +128,9 @@ export const api = {
   users: (f: UserFilters) => call<UserPage>('users', { ...f }),
   user: (id: string) => call<UserDetail>('user', { id }),
   suspend: (id: string, days: 7 | 30 | null, reason: string) => call<{ until: string | null }>('suspend', { id, days, reason }),
+  /** Undo of an unsuspend: back to the original end date. */
+  resuspend: (id: string, until: string | null, reason: string) =>
+    call<{ until: string | null }>('suspend', until ? { id, until, reason } : { id, days: null, reason }),
   unsuspend: (id: string) => call('unsuspend', { id }),
   signOut: (id: string) => call<{ sessions: number }>('sign_out', { id }),
   resetPassword: (id: string) => call('reset_password', { id }),
