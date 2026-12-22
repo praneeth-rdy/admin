@@ -1,0 +1,145 @@
+@import 'tailwindcss';
+
+/* Tokens from the admin design (same brand as auth.praneeth-rdy.com). */
+@theme {
+  --font-sans: Mulish, system-ui, sans-serif;
+  --color-ink: #131313;
+  --color-paper: #f8f8f8;
+  --color-sky: #3eb0ef;
+  --color-sky-soft: #a9d8f5;
+  --color-link: #086b9f;
+  --color-link-hover: #0f5f8a;
+  --color-quiet: #5e5e5e;
+  --color-body: #454545;
+  --color-rule: #d9dfe2;
+  --color-line: #edf1f3;
+  --color-error: #b42318;
+  --color-error-bg: #fdecea;
+  --color-error-rule: #f1c4bf;
+  --color-success: #17673b;
+  --color-success-bg: #e6f4ec;
+  --color-amber: #8a4b00;
+  --color-amber-bg: #fff1e0;
+  --color-warn: #d97706;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--color-link);
+}
+a:hover {
+  color: var(--color-link-hover);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 2px;
+}
+input[type='text']:focus,
+input[type='search']:focus {
+  outline: none;
+  border-color: var(--color-sky) !important;
+  box-shadow: 0 0 0 3px rgb(62 176 239 / 0.28);
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow:
+    0 1px 2px rgb(19 19 19 / 0.05),
+    0 6px 20px rgb(19 19 19 / 0.06);
+}
+
+/* Tables from the design. */
+.t {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+}
+.t th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-quiet);
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-rule);
+  white-space: nowrap;
+}
+.t td,
+.t tbody th {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-body);
+  vertical-align: middle;
+}
+.t tbody th {
+  font-size: 14px;
+}
+.t tbody tr:last-child td,
+.t tbody tr:last-child th {
+  border-bottom: 0;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes bar {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(260%);
+  }
+}
+
+.rise {
+  animation: rise 0.4s both;
+}
+.fade-in {
+  animation: fade 0.25s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
